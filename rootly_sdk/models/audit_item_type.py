@@ -1,4 +1,4 @@
-from typing import Literal
+from typing import Literal, cast
 
 AuditItemType = Literal[
     "AlertRoute",
@@ -144,4 +144,4 @@ def check_audit_item_type(value: str | None) -> AuditItemType | None:
         return None
     if value in AUDIT_ITEM_TYPE_VALUES:
         return value
-    raise TypeError(f"Unexpected value {value!r}. Expected one of {AUDIT_ITEM_TYPE_VALUES!r}")
+    return cast(AuditItemType, value)

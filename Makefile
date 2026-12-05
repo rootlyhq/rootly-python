@@ -46,6 +46,8 @@ generate:
 		--config tools/config.yaml
 	@echo "Applying nullable enum fix..."
 	@uv run --python 3.12 python tools/fix_nullable_enums.py
+	@echo "Accepting new values of open enums..."
+	@uv run --python 3.12 python tools/fix_open_enums.py
 	@echo "Fixing lint errors..."
 	@uv run --python 3.12 --group dev ruff check --fix .
 	@echo "Formatting patched files..."
